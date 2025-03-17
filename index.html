@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
-    <header id="nav" class="hidden bg-opacity-100  bg-gradient-to-r from-transparent via-gray-200 to-transparent">
+    <header id="nav" class="hidden bg-opacity-100 bg-gradient-to-r from-transparent via-gray-200 to-transparent">
         <nav class="flex justify-between w-11/12 py-4 mx-auto">
             <div class="flex">
                 <h2 class="py-2 text-xl font-semibold font-poppins">English</h2>
@@ -41,10 +42,16 @@
         </div>
         </section>
 
-        <section id="lesson" class="hidden">
-            <h1 class="py-2 text-3xl font-extrabold"><span class="text-3xl font-extrabold text-blue-800" >English</span> is Easy</h1> 
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi praesentium excepturi ea dicta eligendi laborum perferendis beatae, quo rem consequuntur voluptas recusandae tempora cupiditate accusamus libero natus dolore ut totam.</p> 
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Error, deleniti iusto minus optio modi fuga officia exercitationem. Dolorem, maiores, doloribus fugiat illo fugit excepturi vitae voluptas minima ipsa quidem alias.</p> 
+        <section id="lesson" class="flex flex-col justify-center my-40">
+            <div class="flex justify-center">
+            <h1 class="py-2 text-3xl font-extrabold"><span class="text-3xl font-extrabold text-blue-800">Let's</span> Learn Vocabularies</h1> 
+           </div>
+            <div id="lesson-content" class="flex justify-center gap-4 mt-8">
+            </div>
+            <div id="lesson-card"  class="w-11/12 py-16 mx-auto mt-6 rounded-xl bg-slate-100">
+               <p class="flex justify-center text-xl">আপনি এখনো কোন Lesson Select করেন</p> <br>
+               <h1 class="flex justify-center text-4xl font-bold">একটি Lesson Select করুন।</h1> 
+            </div>
         </section>
     </main>
     <script src="./main.js"></script>
