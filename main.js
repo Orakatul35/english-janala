@@ -3,6 +3,8 @@ const input2 = document.getElementById("input2");
 const submitBtn = document.getElementById("submitBtn");
 const banner  = document.getElementById("banner");
 const lesson = document.getElementById("lesson");
+const Faq = document.getElementById("FAQ");
+const spinner = document.getElementById("spinner");
 // Event listener for button click
 submitBtn.addEventListener("click", () => {
     const value1 = input1.value.trim();
@@ -20,8 +22,8 @@ submitBtn.addEventListener("click", () => {
      else {
         banner.classList.add("hidden");
         lesson.classList.remove("hidden");
-        nav.classList.remove("hidden")
-
+        nav.classList.remove("hidden");
+        Faq.classList.remove("hidden");
     }
 });
 // Load all lessons when the page loads
@@ -30,6 +32,19 @@ function loadLessons() {
         .then(res => res.json())
         .then(data => displayLessons(data.data))
         .catch(err => console.error("Error loading lessons:", err));
+}
+
+function loadWordDetails(id) {
+    fetch(`https://openapi.programming-hero.com/api/word/${id}`)
+        .then(res => res.json())
+        .then(data => displayWordDetails(data.data))
+        .catch(err => console.error("Error loading words:", err));
+}
+const displayWordDetails = (word_Detail) =>{
+    document.getElementById("word_details").showModal();
+    const detailsContainer = document.getElementById("details-container");
+    detailsContainer.innerHTML = `<h2>${word_Detail.word}</h2>`;
+
 }
 
 // Display lesson buttons
@@ -66,7 +81,6 @@ function fetchWords(lessonId) {
 function displayWords(words) {
     const lessonCard = document.getElementById("lesson-card");
     lessonCard.innerHTML = ""; // Clear previous content
-
     if (!words.length) {
         lessonCard.innerHTML =  `<div class="items-center p-6 space-y-6  flex flex-col justify-center">
         <img src="./assets/alert-error.png" alt="">
@@ -82,10 +96,10 @@ function displayWords(words) {
         card.innerHTML = `
           <div class=" bg-white w-96 items-center text-center justify-center space-y-6 py-4 m-4 border border-gray-200 hover:bg-cyan-50 rounded-xl">
             <h2 class="text-2xl font-bold">${word.word}</h2>
-            <p class="text-xl font-medium"><span class = text-xs text-gray>Meaning/Pronunciation</span><br> ${word.pronunciation}/${word.meaning}</p>
+            <p class="text-xl font-medium"><span class = text-xs text-gray>Meaning/Pronunciation</span><br>  ${word.pronunciation}/${word.meaning ? word.meaning : "কোনো অর্থ নেই"}</p>
             <h2 class="text-2xl font-semibold"></h2>
             <div class="flex justify-around p-4">
-                <button onclick="" class="btn bg-slate-50"><i class="fa-solid fa-circle-info"></i></button>
+                <button onclick= "loadWordDetails(${word.id}).showModal()" class="btn bg-slate-50"><i class="fa-solid fa-circle-info"></i></button>
                 <button class="btn bg-slate-50"><i class="fa-solid fa-volume-high"></i></button>
             </div>
         </div>
@@ -93,8 +107,6 @@ function displayWords(words) {
         `;
         lessonCard.appendChild(card);
     });
-
-    // Add event listener for audio buttons
     lessonCard.addEventListener("click", event => {
         if (event.target.classList.contains("play-audio")) {
             const audioUrl = event.target.dataset.audio;
@@ -103,9 +115,20 @@ function displayWords(words) {
     });
 }
 
-// Load lessons on page load
-loadLessons();
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById("banner").scrollIntoView({ behavior: "smooth" });
+    banner.classList.remove("hidden");
+    lesson.classList.add("hidden");
+    nav.classList.add("hidden");
+    Faq.classList.add("hidden");
+    
+});
+document.getElementById("faq-btn").addEventListener("click", () => {
+    document.getElementById("FAQ").scrollIntoView({ behavior: "smooth" });
+    Faq.classList.remove("hidden");
+    
+});
 
-  
-loadLesson();
-wordDetails(); 
+
+
+loadLessons();

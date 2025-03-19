@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
-    <header id="nav" class="hidden bg-opacity-100 bg-gradient-to-r from-transparent via-gray-200 to-transparent">
+    <header id="nav" class="hidden bg-opacity-100 border-b-2 border-gray-100 bg-gradient-to-r from-transparent via-gray-200 to-transparent">
         <nav class="flex justify-between w-11/12 py-4 mx-auto">
             <div class="flex">
                 <h2 class="py-2 text-xl font-semibold font-poppins">English</h2>
@@ -20,9 +20,9 @@
                 <h2 class="py-2 text-xl font-poppins">জানালা</h2>
             </div>
             <div class="flex gap-4">
-                <button class="p-5 font-bold text-blue-800 btn btn-sm"><img src="./assets/fa-circle-question.png" alt="">FAQ</button>
+                <button id="faq-btn" class="p-5 font-bold text-blue-800 btn btn-sm"><img src="./assets/fa-circle-question.png" alt="">FAQ</button>
                 <button class="p-5 font-bold text-blue-800 btn btn-sm"><img src="./assets/fa-book-open.png" alt="">Learn</button>
-                <button class="p-5 font-bold text-blue-800 btn btn-sm"><img src="./assets/fa-arrow-right-from-bracket.png" alt="">Log Out</button>
+                <button id="logoutBtn" class="p-5 font-bold text-blue-800 btn btn-sm"><img src="./assets/fa-arrow-right-from-bracket.png" alt="">Log Out</button>
             </div>
         </nav>
     </header>
@@ -42,18 +42,151 @@
         </div>
         </section>
 
-        <section id="lesson" class="flex flex-col justify-center my-40">
+        <section id="lesson" class="flex flex-col justify-center hidden my-40">
             <div class="flex justify-center">
             <h1 class="py-2 text-3xl font-extrabold"><span class="text-3xl font-extrabold text-blue-800">Let's</span> Learn Vocabularies</h1> 
            </div>
+          
+          </div>
             <div id="lesson-content" class="flex justify-center gap-4 mt-8">
+              <div id="content" class="hidden text-3xl font-bold text-green-500"></div>
             </div>
             <div id="lesson-card"  class="w-11/12 py-16 mx-auto mt-6 rounded-xl bg-slate-100">
                <p class="flex justify-center text-xl">আপনি এখনো কোন Lesson Select করেন</p> <br>
                <h1 class="flex justify-center text-4xl font-bold">একটি Lesson Select করুন।</h1> 
-            </div>
+            </div> 
         </section>
+        <div id="wordModal" class="fixed inset-0 items-center justify-center hidden bg-black bg-opacity-50">
+          <div class="p-6 bg-white rounded-lg shadow-lg w-96">
+              <h2 id="modal-title" class="text-2xl font-bold"></h2>
+              <p><strong>Meaning:</strong> <span id="modal-meaning"></span></p>
+              <p><strong>Example:</strong> <span id="modal-example"></span></p>
+              <p><strong>Synonyms:</strong> <span id="modal-synonyms"></span></p>
+              <button id="closeModal" class="mt-4 btn btn-error">Close</button>
+          </div>
+      </div>
+      
+        
+  
+      <!-- Open the modal using ID.showModal() method -->
+<!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+<dialog id="word_details" class="modal">
+  <div class="modal-box">
+    <div id="details-container"></div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+        <section id="FAQ" class="hidden pb-20 border-b-2 border-red-100">
+                <h1 class="text-3xl font-bold text-center">
+                  <span class="text-blue-800">Frequently</span> Asked Questions
+                </h1>
+                <div class="flex flex-col w-11/12 gap-4 mx-auto mt-4">
+                  <!-- part1 -->
+                  <div class="border collapse collapse-plus bg-base-300 border-base-300">
+                    <input type="radio" name="my-accordion-3" checked="checked" />
+                    <div class="text-xl font-semibold collapse-title">
+                      1. What is the difference between var, let, and const
+                    </div>
+                    <div class="text-lg collapse-content">
+                      In JavaScript, var is function-scoped and can be re-declared and
+                      updated, let is block-scoped and can be updated but not re-declared,
+                      and const is block-scoped and cannot be updated or re-declared,
+                      making it suitable for variables whose values should remain
+                      constant.
+                    </div>
+                  </div>
+                  <!-- part2 -->
+                  <div class="border collapse collapse-plus bg-base-300 border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="text-xl font-semibold collapse-title">
+                      2. What is the difference between map(), forEach(), and filter()
+                    </div>
+                    <div class="text-lg collapse-content">
+                      If you have a requirement to modify the current array and are
+                      expecting a modified one, then you should go with map() . If you
+                      just want to iterate the array, then you can use forEach() . If you
+                      are expecting filtered values from a given array then you should use
+                      the filter() method.
+                    </div>
+                  </div>
+                  <!-- part3 -->
+                  <div class="border collapse collapse-plus bg-base-300 border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="text-xl font-semibold collapse-title">
+                      3. Explain arrow functions and how they are different from regular
+                      functions
+                    </div>
+                    <div class="text-lg collapse-content">
+                      Arrow functions, introduced in ES6, offer a concise syntax for
+                      defining functions in JavaScript, using the => syntax, while regular
+                      functions use the function keyword. A key difference is that arrow
+                      functions inherit their this context from the surrounding scope,
+                      unlike regular functions, which have their own this binding.
+                    </div>
+                  </div>
+                  <!-- part4 -->
+                  <div class="border collapse collapse-plus bg-base-300 border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="text-xl font-semibold collapse-title">
+                      4. How JavaScript Promises work?
+                    </div>
+                    <div class="text-lg collapse-content">
+                      JavaScript Promises are a way to handle asynchronous operations,
+                      allowing you to execute code that may take time (like fetching data)
+                      without blocking the entire program. A Promise represents a value
+                      that may be available now, in the future, or never. It has three
+                      states: pending (initial state), fulfilled (successful completion),
+                      or rejected (error occurred). When a Promise is fulfilled or
+                      rejected, it triggers corresponding .then() or .catch() handlers to
+                      process the result or handle errors. Promises help avoid callback
+                      hell and improve code readability. Additionally, .finally() can be
+                      used to execute code regardless of the outcome. With async/await,
+                      working with Promises becomes even more readable by allowing
+                      asynchronous code to look more like synchronous code.
+                    </div>
+                  </div>
+                  <!-- part5 -->
+                  <div class="border collapse collapse-plus bg-base-300 border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="text-xl font-semibold collapse-title">
+                      5. How closures work in JavaScript?
+                    </div>
+                    <div class="text-lg collapse-content">
+                      When a function is defined inside another function and is returned
+                      or assigned to a variable, it keeps a reference to the variables of
+                      its outer function. This allows it to access and manipulate them
+                      even after the outer function has finished executing.
+                    </div>
+                  </div>
+                </div>
+              </section>
     </main>
+      <footer class="flex justify-between px-12 py-12 mx-auto footer sm:footer-horizontal">
+        <nav>
+        <div class="flex">
+          <h2 class="py-2 text-xl font-semibold font-poppins">English</h2>
+          <img src="./assets/logo.png" alt="">
+          <h2 class="py-2 text-xl font-poppins">জানালা</h2>
+      </div>
+      <h3 class="text-xs font-bold text-black">ইংরেজি শিখুন সহজে</h3>
+      <p>Providing ED-Tech Applications since 2025</p>
+    </nav>
+    <div>
+      <h3 class="text-xl">Follow Us</h3>
+      <nav class="flex gap-4">
+        <img class="w-5 h-5" src="./assets/fb-thumb.png" alt="">
+        <img class="w-5 h-5" src="./assets/youtube-thumb.png" alt="">
+        <img  class="w-5 h-5"  src="./assets/instagram-thumb.png" alt="">
+        <img  class="w-5 h-5"  src="./assets/github-thumb.png" alt="">
+      </nav>
+    </div>
+      </footer>
     <script src="./main.js"></script>
 </body>
 </html>
