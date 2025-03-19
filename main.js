@@ -43,7 +43,25 @@ function loadWordDetails(id) {
 const displayWordDetails = (word_Detail) =>{
     document.getElementById("word_details").showModal();
     const detailsContainer = document.getElementById("details-container");
-    detailsContainer.innerHTML = `<h2>${word_Detail.word}</h2>`;
+    detailsContainer.innerHTML = `
+                <form method="dialog" class="space-y-4">
+                  <!-- if there is a button in form, it will close the modal -->
+                   <h2 id="word-title" class="text-3xl font-bold">${word_Detail.word}(<i class="fa-solid fa-microphone-lines"></i>)${word_Detail.pronunciation}  "</h2>
+                   <h3 class="text-xl font-bold">Meaning</h3>
+                   <p id="meaning" class="text-xl">${word_Detail.meaning ? word_Detail.meaning : "কোনো অর্থ নেই"}</p>
+                   <h3 class="text-xl font-bold">Example</h3>
+                   <p id="sentence" class="text-gray-500">${word_Detail.sentence}</p>
+                   <h3 class="text-xl font-bold">সমার্থক শব্দ</h3>
+                   <div class="flex gap-3">
+                    <p class="bg-slate-100 p-2 rounded-lg gap-4">${word_Detail.synonyms[0]}</p>
+                     <p class="bg-slate-100 p-2 rounded-lg gap-4">${word_Detail.synonyms[1]}</p>
+                      <p class="bg-slate-100 p-2 rounded-lg gap-4">${word_Detail.synonyms[2]}</p>
+                   </div>
+                  <button class="btn btn-primary">Complete Course</button>
+                </form>
+              </div>
+            </div>
+          </dialog>`;
 
 }
 
@@ -53,14 +71,20 @@ function displayLessons(lessons) {
     lessonContainer.innerHTML = ""; // Clear previous content
 
     lessons.forEach(lesson => {
-    
         const btn = document.createElement("button");
         btn.className = "lesson-btn btn btn-outline btn-primary";
         btn.innerHTML = `<img src="./assets/fa-book-open.png" alt="Book Icon" style="width: 20px; margin-right: 5px;"> Lesson-${lesson.level_no}`;
         btn.dataset.lesson = lesson.level_no;
         lessonContainer.appendChild(btn);
     });
+    function activateButton(button) {
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.myButton');
+        buttons.forEach(btn => btn.classList.remove('active'));
 
+        // Add active class to the clicked button
+        button.classList.add('active');
+    }
     // Add event listener to the lesson container (Event Delegation)
     lessonContainer.addEventListener("click", event => {
         if (event.target.classList.contains("lesson-btn")) {
