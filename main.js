@@ -152,6 +152,11 @@ document.getElementById("faq-btn").addEventListener("click", () => {
     Faq.classList.remove("hidden");
     
 });
+document.getElementById("Learn_btn").addEventListener("click", () => {
+    document.getElementById("lesson").scrollIntoView({ behavior: "smooth" });
+    Faq.classList.remove("hidden");
+    
+});
 
 
 
